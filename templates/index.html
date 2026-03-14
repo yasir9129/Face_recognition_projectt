@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="overlay">
+            <div>
+                <h2>Face Recognition Technology</h2>
+              <center><p>Experience advanced face recognition for secure and efficient attendance management.</p></center>
+                <a href="https://ijcrt.org/papers/IJCRT2306717.pdf"target="_blank" class="btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Attendance Section -->
+        <div class="attendance-container">
+            <h2>Current Attendance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in attendance %}
+                    <tr>
+                        <td>{{ entry[0] }}</td>
+                        <td>{{ entry[1] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Video Feed Section -->
+        <div class="video-container">
+            <h2>Live Video Feed</h2>
+            <img src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <center><p>© 2024 Face Recognition System. All rights reserved.</p></center>
+    </footer>
+
+    <script>
+        // Auto-refresh attendance data every 10 seconds
+        setInterval(function () {
+            location.reload();
+        }, 10000);
+    </script>
+</body>
+</html>
